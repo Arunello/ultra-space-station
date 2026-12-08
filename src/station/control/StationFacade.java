@@ -16,7 +16,26 @@ public class StationFacade {
     public StationFacade(CommandCenter center) {
         mediator = center.getMediator();
         history = new CommandHistory(center);
-        first = Handler.createChain(this);
+        first = createChain();
+    }
+
+    private Handler createChain() {
+        Handler first = new ActivateHandler(this);
+        first.setNext(new DeactivateHandler(this))
+            .setNext(new MoveHandler(this))
+            .setNext(new RepairHandler(this))
+            .setNext(new DamageHandler(this))
+            .setNext(new EnergyHandler(this))
+            .setNext(new ResearchHandler(this))
+            .setNext(new BuildHandler(this))
+            .setNext(new StepHandler(this))
+            .setNext(new EnvironmentHandler(this))
+            .setNext(new EventHandler(this))
+            .setNext(new StatusHandler(this))
+            .setNext(new HelpHandler(this))
+            .setNext(new UndoHandler(this))
+            .setNext(new ExitHandler(this));
+        return first;
     }
 
     public boolean isRunning() {
