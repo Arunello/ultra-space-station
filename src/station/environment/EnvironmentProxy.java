@@ -6,13 +6,13 @@ import java.util.Objects;
 import station.modules.Module;
 import station.modules.ResearchModule;
 
-public class EnvironmentProxy implements Environment {
+public class EnvironmentProxy implements IEnvironment {
 
-    private final Environment realEnvironment;
+    private final IEnvironment realEnvironment;
 
     private final Map<Integer, Integer> damageCache = new HashMap<>();
 
-    public EnvironmentProxy(Environment realEnvironment) {
+    public EnvironmentProxy(IEnvironment realEnvironment) {
         this.realEnvironment = Objects.requireNonNull(realEnvironment);
     }
 

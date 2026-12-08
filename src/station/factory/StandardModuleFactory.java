@@ -3,7 +3,7 @@ package station.factory;
 import station.modules.*;
 import station.modules.Module;
 
-public class StandardModuleFactory implements ModuleFactory {
+public class StandardModuleFactory implements IModuleFactory {
 
     @Override
     public Module createResidentialModule(String state, Capacity capacity) {

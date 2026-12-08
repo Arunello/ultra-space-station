@@ -4,7 +4,7 @@ import station.core.CommandCenter;
 import station.core.ResourcePackage;
 import station.modules.Module;
 
-public class CargoContainerStrategy implements ExternalObjectStrategy {
+public class CargoContainerStrategy implements IExternalObjectStrategy {
 
     private static final int ENERGY_BONUS = 60;
     private static final int OXYGEN_BONUS = 40;

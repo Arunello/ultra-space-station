@@ -3,12 +3,12 @@ package station.environment;
 import station.environment.strategy.*;
 import station.modules.Module;
 
-public class EarthOrbit implements Environment {
+public class EarthOrbit implements IEnvironment {
 
     public static final double ENERGY_MODIFIER = 1.0;
     private static final double DAMAGE_MODIFIER = 1.0;
 
-    private final InteractionStrategy strategy = new EarthOrbitStrategy();
+    private final IInteractionStrategy strategy = new EarthOrbitStrategy();
 
     @Override
     public void applyEffect(Module module) {

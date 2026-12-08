@@ -1,5 +1,5 @@
 package station.events;
 
-public interface Observer {
+public interface IObserver {
     void onModuleEvent(ModuleEvent event);
 }

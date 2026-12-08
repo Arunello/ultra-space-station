@@ -3,12 +3,12 @@ package station.environment;
 import station.environment.strategy.*;
 import station.modules.Module;
 
-public class DeepSpace implements Environment {
+public class DeepSpace implements IEnvironment {
 
     public static final double ENERGY_MODIFIER = 1.5;
     private static final double DAMAGE_MODIFIER = 1.0;
 
-    private final InteractionStrategy strategy = new DeepSpaceStrategy();
+    private final IInteractionStrategy strategy = new DeepSpaceStrategy();
 
     @Override
     public void applyEffect(Module module) {

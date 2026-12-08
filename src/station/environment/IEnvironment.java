@@ -2,7 +2,7 @@ package station.environment;
 
 import station.modules.Module;
 
-public interface Environment {
+public interface IEnvironment {
     void applyEffect(Module module);
 
     String getName();

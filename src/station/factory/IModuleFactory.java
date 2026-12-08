@@ -3,7 +3,7 @@ package station.factory;
 import station.modules.*;
 import station.modules.Module;
 
-public interface ModuleFactory {
+public interface IModuleFactory {
     Module createResidentialModule(String state, Capacity capacity);
 
     Module createEnergyModule(String state, Capacity capacity);

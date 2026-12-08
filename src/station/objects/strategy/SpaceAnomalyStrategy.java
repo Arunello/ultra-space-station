@@ -4,7 +4,7 @@ import java.util.Random;
 import station.core.CommandCenter;
 import station.modules.Module;
 
-public class SpaceAnomalyStrategy implements ExternalObjectStrategy {
+public class SpaceAnomalyStrategy implements IExternalObjectStrategy {
 
     private static final int DOUBLE_ENERGY = 1;
     private static final int EFFECT_COUNT = 4;

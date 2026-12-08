@@ -6,13 +6,13 @@ import java.util.List;
 import java.util.Objects;
 import station.environment.*;
 import station.events.*;
-import station.factory.ModuleFactory;
+import station.factory.IModuleFactory;
 import station.logging.LoggingProxy;
 import station.modules.*;
 import station.modules.Module;
 import station.objects.ExternalObject;
 
-public class CommandCenter implements Observer {
+public class CommandCenter implements IObserver {
 
     private static final int MAX_SAFETY_RESISTANCE = 50;
     private static final int DAMAGED_SAFETY_PENALTY = 1;
@@ -107,7 +107,7 @@ public class CommandCenter implements Observer {
     }
 
     public Module createModule(
-        ModuleFactory factory,
+        IModuleFactory factory,
         Module.Category category,
         Capacity capacity
     ) {
@@ -115,7 +115,7 @@ public class CommandCenter implements Observer {
     }
 
     public Module createModule(
-        ModuleFactory factory,
+        IModuleFactory factory,
         Module.Category category,
         Capacity capacity,
         String name
@@ -235,7 +235,7 @@ public class CommandCenter implements Observer {
         return Math.min(safetyLevel, MAX_SAFETY_RESISTANCE);
     }
 
-    public void setEnvironment(Environment environment) {
+    public void setEnvironment(IEnvironment environment) {
         Objects.requireNonNull(environment);
 
         this.environment.change(environment);

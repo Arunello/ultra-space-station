@@ -4,7 +4,7 @@ import station.core.CommandCenter;
 import station.modules.Damage;
 import station.modules.Module;
 
-public class MeteorStormStrategy implements ExternalObjectStrategy {
+public class MeteorStormStrategy implements IExternalObjectStrategy {
 
     private static final int RESIDENTIAL_DAMAGE = 10;
     private static final int ENERGY_DAMAGE = 15;

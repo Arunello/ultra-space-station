@@ -4,7 +4,7 @@ import station.core.CommandCenter;
 import station.modules.Damage;
 import station.modules.Module;
 
-public class SolarStormStrategy implements ExternalObjectStrategy {
+public class SolarStormStrategy implements IExternalObjectStrategy {
 
     private static final int RESIDENTIAL_DAMAGE = 5;
     private static final int ENERGY_DAMAGE = 15;

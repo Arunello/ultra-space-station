@@ -5,7 +5,7 @@ import station.modules.Damage;
 import station.modules.Module;
 import station.modules.ResearchModule;
 
-public class AsteroidFieldStrategy implements InteractionStrategy {
+public class AsteroidFieldStrategy implements IInteractionStrategy {
 
     @Override
     public void apply(Module module) {

@@ -3,12 +3,12 @@ package station.environment;
 import station.environment.strategy.*;
 import station.modules.Module;
 
-public class AsteroidField implements Environment {
+public class AsteroidField implements IEnvironment {
 
     public static final double ENERGY_MODIFIER = 2.0;
     public static final double DAMAGE_MODIFIER = 1.2;
 
-    private final InteractionStrategy strategy = new AsteroidFieldStrategy();
+    private final IInteractionStrategy strategy = new AsteroidFieldStrategy();
 
     @Override
     public void applyEffect(Module module) {

@@ -6,11 +6,11 @@ import station.core.Station;
 import station.core.StationMediator;
 import station.events.ModuleEvent;
 import station.events.ModuleEvents;
-import station.events.Observable;
-import station.events.Observer;
+import station.events.IObservable;
+import station.events.IObserver;
 import station.logging.ILogger;
 
-public abstract class Module implements Observable {
+public abstract class Module implements IObservable {
 
     private static final int MIN_EFFICIENCY = 0;
     private static final int MAX_EFFICIENCY = 100;
@@ -108,7 +108,16 @@ public abstract class Module implements Observable {
 
     @Override
     public String toString() {
-        return getName() + " (" + getType() + ", " + state + ", прочность " + durability.getValue() + ")";
+        return (
+            getName() +
+            " (" +
+            getType() +
+            ", " +
+            state +
+            ", прочность " +
+            durability.getValue() +
+            ")"
+        );
     }
 
     public StationMediator getMediator() {
@@ -193,7 +202,10 @@ public abstract class Module implements Observable {
     }
 
     public final int getWorkingEfficiency() {
-        return (int) Math.round((double) efficiency * durability.getValue() / getTypeInfo().getMaxHealth());
+        return (int) Math.round(
+            ((double) efficiency * durability.getValue()) /
+                getTypeInfo().getMaxHealth()
+        );
     }
 
     public final String getState() {
@@ -270,12 +282,12 @@ public abstract class Module implements Observable {
     }
 
     @Override
-    public void subscribe(Observer observer) {
+    public void subscribe(IObserver observer) {
         events.subscribe(observer);
     }
 
     @Override
-    public void unsubscribe(Observer observer) {
+    public void unsubscribe(IObserver observer) {
         events.unsubscribe(observer);
     }
 
@@ -286,7 +298,10 @@ public abstract class Module implements Observable {
 
     private void notifyEvent(String type, int damage, int amount) {
         String details = amount > 0 ? " (" + amount + ")" : "";
-        getLogger().info("MODULE:" + getClass().getSimpleName(), getName() + ": " + type + details);
+        getLogger().info(
+            "MODULE:" + getClass().getSimpleName(),
+            getName() + ": " + type + details
+        );
         notify(new ModuleEvent(type, id, damage, amount, LocalDateTime.now()));
     }
 
@@ -337,7 +352,10 @@ public abstract class Module implements Observable {
         for (Module module : station) {
             if (module == this) {
                 station.moveModule(fromIndex, index);
-                getLogger().info("MODULE:" + getClass().getSimpleName(), getName() + ": позиция " + fromIndex + " → " + index);
+                getLogger().info(
+                    "MODULE:" + getClass().getSimpleName(),
+                    getName() + ": позиция " + fromIndex + " → " + index
+                );
                 return;
             }
             fromIndex++;

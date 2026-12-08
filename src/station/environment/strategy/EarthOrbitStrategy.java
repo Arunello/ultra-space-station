@@ -4,7 +4,7 @@ import station.environment.EarthOrbit;
 import station.modules.Module;
 import station.modules.ResearchModule;
 
-public class EarthOrbitStrategy implements InteractionStrategy {
+public class EarthOrbitStrategy implements IInteractionStrategy {
 
     @Override
     public void apply(Module module) {

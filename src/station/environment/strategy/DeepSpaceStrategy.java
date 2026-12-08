@@ -6,7 +6,7 @@ import station.modules.Damage;
 import station.modules.Module;
 import station.modules.ResearchModule;
 
-public class DeepSpaceStrategy implements InteractionStrategy {
+public class DeepSpaceStrategy implements IInteractionStrategy {
 
     private final Random random = new Random();
 

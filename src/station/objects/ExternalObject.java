@@ -2,7 +2,7 @@ package station.objects;
 
 import station.core.CommandCenter;
 import station.modules.Module;
-import station.objects.strategy.ExternalObjectStrategy;
+import station.objects.strategy.IExternalObjectStrategy;
 
 public abstract class ExternalObject {
 
@@ -10,13 +10,13 @@ public abstract class ExternalObject {
     private final double strength;
 
     private final String logName;
-    private final ExternalObjectStrategy strategy;
+    private final IExternalObjectStrategy strategy;
 
     protected ExternalObject(
         String type,
         double strength,
         String logName,
-        ExternalObjectStrategy strategy
+        IExternalObjectStrategy strategy
     ) {
         if (type == null || type.isBlank()) {
             throw new IllegalArgumentException("Type cannot be empty");

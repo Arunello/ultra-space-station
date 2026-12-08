@@ -1,6 +1,6 @@
 package station.core;
 
-import station.environment.Environment;
+import station.environment.IEnvironment;
 import station.environment.EnvironmentProxy;
 import station.modules.Module;
 
@@ -15,7 +15,7 @@ public class EnvironmentSystem {
         current = saved;
     }
 
-    public void change(Environment environment) {
+    public void change(IEnvironment environment) {
         current = new EnvironmentProxy(environment);
     }
 

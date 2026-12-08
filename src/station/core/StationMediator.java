@@ -2,14 +2,14 @@ package station.core;
 
 import station.environment.*;
 import station.events.ModuleEvent;
-import station.events.Observer;
+import station.events.IObserver;
 import station.factory.*;
 import station.logging.ILogger;
 import station.modules.*;
 import station.modules.Module;
 import station.objects.*;
 
-public class StationMediator implements Observer {
+public class StationMediator implements IObserver {
 
     private final CommandCenter center;
 
@@ -24,7 +24,10 @@ public class StationMediator implements Observer {
     @Override
     public void onModuleEvent(ModuleEvent event) {
         if (ModuleEvent.DAMAGED.equals(event.type())) {
-            getLogger().info("MEDIATOR", "Урон модулю " + event.moduleId() + ": " + event.damage());
+            getLogger().info(
+                "MEDIATOR",
+                "Урон модулю " + event.moduleId() + ": " + event.damage()
+            );
         }
         center.onModuleEvent(event);
     }
@@ -51,7 +54,10 @@ public class StationMediator implements Observer {
         if (consumer.getMediator() != this || cost < 0) {
             throw new IllegalArgumentException("Некорректный запрос энергии");
         }
-        getLogger().info("MEDIATOR", consumer.getName() + ": запрос энергии " + cost);
+        getLogger().info(
+            "MEDIATOR",
+            consumer.getName() + ": запрос энергии " + cost
+        );
         if (cost == 0) return true;
 
         var reserves = center
@@ -147,7 +153,10 @@ public class StationMediator implements Observer {
             );
         }
         int points = lab.startResearch();
-        getLogger().info("STATION", lab.getName() + ": исследование завершено, научные баллы: " + points);
+        getLogger().info(
+            "STATION",
+            lab.getName() + ": исследование завершено, научные баллы: " + points
+        );
         return "%s «%s»: %s. Научные баллы: %d.".formatted(
             typeName(lab),
             lab.getName(),
@@ -157,7 +166,7 @@ public class StationMediator implements Observer {
     }
 
     public String changeEnvironment(String key) {
-        Environment next = switch (key) {
+        IEnvironment next = switch (key) {
             case "orbit" -> new EarthOrbit();
             case "deep" -> new DeepSpace();
             case "asteroids" -> new AsteroidField();
@@ -271,7 +280,10 @@ public class StationMediator implements Observer {
         String resource
     ) {
         module.deactivate();
-        getLogger().alert("STATION", module.getName() + ": отключён из-за нехватки " + resource);
+        getLogger().alert(
+            "STATION",
+            module.getName() + ": отключён из-за нехватки " + resource
+        );
         report
             .append("\n«")
             .append(module.getName())
@@ -302,7 +314,7 @@ public class StationMediator implements Observer {
     }
 
     public String build(String type, String name) {
-        ModuleFactory factory = switch (type) {
+        IModuleFactory factory = switch (type) {
             case "crew", "solar", "biology" -> new StandardModuleFactory();
             case "medical", "reactor", "physics" -> new AdvancedModuleFactory();
             default -> throw new IllegalArgumentException(

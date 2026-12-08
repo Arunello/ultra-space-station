@@ -4,20 +4,20 @@ import java.util.*;
 
 public class ModuleEvents {
 
-    private final List<Observer> observers = new ArrayList<>();
+    private final List<IObserver> observers = new ArrayList<>();
 
-    public void subscribe(Observer observer) {
+    public void subscribe(IObserver observer) {
         if (observer != null && !observers.contains(observer)) {
             observers.add(observer);
         }
     }
 
-    public void unsubscribe(Observer observer) {
+    public void unsubscribe(IObserver observer) {
         observers.remove(observer);
     }
 
     public void notifyObservers(ModuleEvent event) {
-        for (Observer observer : new ArrayList<>(observers)) {
+        for (IObserver observer : new ArrayList<>(observers)) {
             observer.onModuleEvent(event);
         }
     }
