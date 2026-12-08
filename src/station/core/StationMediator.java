@@ -4,7 +4,7 @@ import station.environment.*;
 import station.events.ModuleEvent;
 import station.events.Observer;
 import station.factory.*;
-import station.logging.LoggingProxy;
+import station.logging.ILogger;
 import station.modules.*;
 import station.modules.Module;
 import station.objects.*;
@@ -17,8 +17,15 @@ public class StationMediator implements Observer {
         this.center = center;
     }
 
+    public ILogger getLogger() {
+        return center.getLogger();
+    }
+
     @Override
     public void onModuleEvent(ModuleEvent event) {
+        if (ModuleEvent.DAMAGED.equals(event.type())) {
+            getLogger().info("MEDIATOR", "Урон модулю " + event.moduleId() + ": " + event.damage());
+        }
         center.onModuleEvent(event);
     }
 
@@ -30,8 +37,8 @@ public class StationMediator implements Observer {
         }
         source.consumeCharge(amount);
         target.chargeEnergy(amount);
-        LoggingProxy.log(
-            LoggingProxy.Source.MODULE,
+        getLogger().info(
+            "MEDIATOR",
             source.getName() +
                 " передал " +
                 amount +
@@ -44,6 +51,7 @@ public class StationMediator implements Observer {
         if (consumer.getMediator() != this || cost < 0) {
             throw new IllegalArgumentException("Некорректный запрос энергии");
         }
+        getLogger().info("MEDIATOR", consumer.getName() + ": запрос энергии " + cost);
         if (cost == 0) return true;
 
         var reserves = center
@@ -139,6 +147,7 @@ public class StationMediator implements Observer {
             );
         }
         int points = lab.startResearch();
+        getLogger().info("STATION", lab.getName() + ": исследование завершено, научные баллы: " + points);
         return "%s «%s»: %s. Научные баллы: %d.".formatted(
             typeName(lab),
             lab.getName(),
@@ -262,6 +271,7 @@ public class StationMediator implements Observer {
         String resource
     ) {
         module.deactivate();
+        getLogger().alert("STATION", module.getName() + ": отключён из-за нехватки " + resource);
         report
             .append("\n«")
             .append(module.getName())

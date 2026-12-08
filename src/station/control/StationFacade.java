@@ -5,15 +5,18 @@ import java.util.List;
 import java.util.regex.Pattern;
 import station.core.CommandCenter;
 import station.core.StationMediator;
+import station.logging.LogEvent;
 import station.logging.LoggingProxy;
 
 public class StationFacade {
+    private final LoggingProxy logger;
     private final CommandHistory history;
     private final StationMediator mediator;
     private final Handler first;
     private boolean running = true;
 
     public StationFacade(CommandCenter center) {
+        logger = center.getLogger();
         mediator = center.getMediator();
         history = new CommandHistory(center);
         first = createChain();
@@ -32,6 +35,8 @@ public class StationFacade {
             .setNext(new EnvironmentHandler(this))
             .setNext(new EventHandler(this))
             .setNext(new StatusHandler(this))
+            .setNext(new SetLoggerHandler(this))
+            .setNext(new SetFormatHandler(this))
             .setNext(new HelpHandler(this))
             .setNext(new UndoHandler(this))
             .setNext(new ExitHandler(this));
@@ -51,6 +56,16 @@ public class StationFacade {
         return history.undo();
     }
 
+    public String setLogger(String type, String file) {
+        logger.setLoggerFromString(type, file);
+        return "Журнал: " + (file == null ? type : file);
+    }
+
+    public String setFormat(String type) {
+        logger.setFormatterFromString(type);
+        return "Формат журнала: " + type;
+    }
+
     public String help() {
         return "Номера модулей начинаются с 0. Введите status, чтобы увидеть список.\n" + first.help();
     }
@@ -61,15 +76,19 @@ public class StationFacade {
 
     public String processInput(String input) {
         if (input.isBlank()) return "";
-        LoggingProxy.log(LoggingProxy.Source.USER, "> " + input);
-        String result;
         try {
-            result = first.handle(tokenize(input.strip()));
+            List<String> words = tokenize(input.strip());
+            if ("set_format".equals(words.get(0))) {
+                String result = first.handle(words);
+                logger.info("USER", input);
+                return result;
+            }
+            logger.info("USER", input);
+            return first.handle(words);
         } catch (IllegalArgumentException | IllegalStateException e) {
-            result = "Ошибка: " + e.getMessage();
+            logger.log(new LogEvent(LogEvent.Level.ERROR, "USER", input + " — " + e.getMessage()));
+            return "Ошибка: " + e.getMessage();
         }
-        LoggingProxy.log(LoggingProxy.Source.USER, result);
-        return result;
     }
 
     private static final Pattern TOKEN = Pattern.compile("\\G\\s*(?:\"([^\"]*)\"|([^\\s\"]+))(?=\\s|$)");

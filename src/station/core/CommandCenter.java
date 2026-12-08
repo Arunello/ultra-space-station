@@ -18,6 +18,7 @@ public class CommandCenter implements Observer {
     private static final int DAMAGED_SAFETY_PENALTY = 1;
     private static final int DESTROYED_SAFETY_PENALTY = 5;
 
+    private final LoggingProxy logger = new LoggingProxy();
     private final EnergySystem power;
     private final StationMediator mediator;
     private int oxygen;
@@ -40,6 +41,15 @@ public class CommandCenter implements Observer {
         this.mediator = new StationMediator(this);
         this.oxygen = oxygen;
         this.safetyLevel = safetyLevel;
+    }
+
+    public LoggingProxy getLogger() {
+        return logger;
+    }
+
+    @Override
+    public String toString() {
+        return getStatistics();
     }
 
     public int getEnergy() {
@@ -127,8 +137,8 @@ public class CommandCenter implements Observer {
 
         addModule(module);
         power.spend(cost);
-        LoggingProxy.log(
-            LoggingProxy.Source.CENTER,
+        logger.info(
+            "STATION",
             "Создан " +
                 module.getType() +
                 " " +
@@ -190,8 +200,8 @@ public class CommandCenter implements Observer {
             throw new IllegalArgumentException("Amount cannot be negative");
         }
         power.add(amount);
-        LoggingProxy.log(
-            LoggingProxy.Source.CENTER,
+        logger.info(
+            "STATION",
             "+" + amount + " энергии, всего " + getEnergy()
         );
     }
@@ -201,8 +211,8 @@ public class CommandCenter implements Observer {
             throw new IllegalArgumentException("Amount cannot be negative");
         }
         oxygen += amount;
-        LoggingProxy.log(
-            LoggingProxy.Source.CENTER,
+        logger.info(
+            "STATION",
             "+" + amount + " кислорода, всего " + oxygen
         );
     }
@@ -229,8 +239,8 @@ public class CommandCenter implements Observer {
         Objects.requireNonNull(environment);
 
         this.environment.change(environment);
-        LoggingProxy.log(
-            LoggingProxy.Source.CENTER,
+        logger.info(
+            "STATION",
             "Окружение: " + getCurrentEnvironment().getName()
         );
         applyEnvironment();
@@ -256,8 +266,8 @@ public class CommandCenter implements Observer {
         switch (event.type()) {
             case ModuleEvent.DAMAGED -> {
                 safetyLevel = Math.max(0, safetyLevel - DAMAGED_SAFETY_PENALTY);
-                LoggingProxy.log(
-                    LoggingProxy.Source.CENTER,
+                logger.alert(
+                    "STATION",
                     "Модуль " +
                         event.moduleId() +
                         " получил урон " +
@@ -275,8 +285,8 @@ public class CommandCenter implements Observer {
                 if (module != null) {
                     removeModule(module);
                 }
-                LoggingProxy.log(
-                    LoggingProxy.Source.CENTER,
+                logger.alert(
+                    "STATION",
                     "Модуль " +
                         event.moduleId() +
                         " уничтожен и удалён, безопасность: " +

@@ -1,7 +1,6 @@
 package station.objects;
 
 import station.core.CommandCenter;
-import station.logging.LoggingProxy;
 import station.objects.strategy.CargoContainerStrategy;
 
 public class CargoContainer extends ExternalObject {
@@ -27,7 +26,7 @@ public class CargoContainer extends ExternalObject {
     }
 
     public String deliver(CommandCenter center) {
-        LoggingProxy.log(LoggingProxy.Source.OBJECT, "Грузовой контейнер прибыл на станцию");
+        center.getLogger().info("OBJECT", "Грузовой контейнер прибыл на станцию");
         return cargo.deliver(center);
     }
 }

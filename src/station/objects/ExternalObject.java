@@ -1,7 +1,6 @@
 package station.objects;
 
 import station.core.CommandCenter;
-import station.logging.LoggingProxy;
 import station.modules.Module;
 import station.objects.strategy.ExternalObjectStrategy;
 
@@ -40,8 +39,8 @@ public abstract class ExternalObject {
     }
 
     public String interact(CommandCenter commandCenter, Module module) {
-        LoggingProxy.log(
-            LoggingProxy.Source.OBJECT,
+        commandCenter.getLogger().info(
+            "OBJECT",
             logName + " воздействует на " + module.getName()
         );
         return strategy.apply(commandCenter, module);

@@ -8,7 +8,7 @@ import station.events.ModuleEvent;
 import station.events.ModuleEvents;
 import station.events.Observable;
 import station.events.Observer;
-import station.logging.LoggingProxy;
+import station.logging.ILogger;
 
 public abstract class Module implements Observable {
 
@@ -100,6 +100,15 @@ public abstract class Module implements Observable {
             "Пустое имя"
         );
         this.name = name;
+    }
+
+    public ILogger getLogger() {
+        return mediator == null ? ILogger.NONE : mediator.getLogger();
+    }
+
+    @Override
+    public String toString() {
+        return getName() + " (" + getType() + ", " + state + ", прочность " + durability.getValue() + ")";
     }
 
     public StationMediator getMediator() {
@@ -277,7 +286,7 @@ public abstract class Module implements Observable {
 
     private void notifyEvent(String type, int damage, int amount) {
         String details = amount > 0 ? " (" + amount + ")" : "";
-        LoggingProxy.log(LoggingProxy.Source.MODULE, getName() + ": " + type + details);
+        getLogger().info("MODULE:" + getClass().getSimpleName(), getName() + ": " + type + details);
         notify(new ModuleEvent(type, id, damage, amount, LocalDateTime.now()));
     }
 
@@ -328,6 +337,7 @@ public abstract class Module implements Observable {
         for (Module module : station) {
             if (module == this) {
                 station.moveModule(fromIndex, index);
+                getLogger().info("MODULE:" + getClass().getSimpleName(), getName() + ": позиция " + fromIndex + " → " + index);
                 return;
             }
             fromIndex++;

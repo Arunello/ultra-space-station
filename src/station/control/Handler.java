@@ -191,6 +191,29 @@ final class StatusHandler extends Handler {
     }
 }
 
+final class SetLoggerHandler extends Handler {
+    SetLoggerHandler(StationFacade facade) {
+        super(facade, "set_logger <console|file|null> [путь]", "Выбрать вывод журнала. Для file укажите путь.", 1, 2);
+    }
+
+    @Override
+    protected String process(List<String> arguments) {
+        String file = arguments.size() == 2 ? arguments.get(1) : null;
+        return facade.setLogger(arguments.get(0), file);
+    }
+}
+
+final class SetFormatHandler extends Handler {
+    SetFormatHandler(StationFacade facade) {
+        super(facade, "set_format <text|json|csv>", "Выбрать формат журнала.", 1, 1);
+    }
+
+    @Override
+    protected String process(List<String> arguments) {
+        return facade.setFormat(arguments.get(0));
+    }
+}
+
 final class HelpHandler extends Handler {
     HelpHandler(StationFacade facade) {
         super(facade, "help", "Показать команды.", 0, 0);

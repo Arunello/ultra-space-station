@@ -54,6 +54,11 @@ public class Station implements Iterable<Module> {
         return modules.get(index);
     }
 
+    @Override
+    public String toString() {
+        return "Модули (" + size() + "/" + maxModules + "): " + modules;
+    }
+
     public int size() {
         return modules.size();
     }

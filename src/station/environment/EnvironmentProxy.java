@@ -3,7 +3,6 @@ package station.environment;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import station.logging.LoggingProxy;
 import station.modules.Module;
 import station.modules.ResearchModule;
 
@@ -18,19 +17,20 @@ public class EnvironmentProxy implements Environment {
     }
 
     public void applyEffect(Module module) {
+        var logger = module.getLogger();
         String prefix = "Proxy[" + getName() + "]: " + module.getName();
 
         if ("авария".equals(module.getState())) {
-            LoggingProxy.log(
-                LoggingProxy.Source.ENV,
+            logger.info(
+                "ENV",
                 prefix + " в аварии, воздействие заблокировано"
             );
             return;
         }
 
         if (module instanceof ResearchModule) {
-            LoggingProxy.log(
-                LoggingProxy.Source.ENV,
+            logger.info(
+                "ENV",
                 prefix + " - исследовательский модуль, проверка пройдена"
             );
         }
@@ -41,7 +41,7 @@ public class EnvironmentProxy implements Environment {
 
         damageCache.put(module.getId(), lost);
         if (lost > 0) {
-            LoggingProxy.log(LoggingProxy.Source.ENV, prefix + ", потеря прочности: " + lost);
+            logger.info("ENV", prefix + ", потеря прочности: " + lost);
         }
     }
 

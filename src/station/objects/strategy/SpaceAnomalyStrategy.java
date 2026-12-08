@@ -2,7 +2,6 @@ package station.objects.strategy;
 
 import java.util.Random;
 import station.core.CommandCenter;
-import station.logging.LoggingProxy;
 import station.modules.Module;
 
 public class SpaceAnomalyStrategy implements ExternalObjectStrategy {
@@ -17,7 +16,7 @@ public class SpaceAnomalyStrategy implements ExternalObjectStrategy {
 
         if (effect != DOUBLE_ENERGY && random.nextInt(100) < commandCenter.getProtectionPercent()) {
             String message = "Защита станции нейтрализовала аномалию у модуля «" + module.getName() + "».";
-            LoggingProxy.log(LoggingProxy.Source.OBJECT, message);
+            commandCenter.getLogger().info("OBJECT", message);
             return message;
         }
 
@@ -41,7 +40,7 @@ public class SpaceAnomalyStrategy implements ExternalObjectStrategy {
             }
         };
         String message = "Аномалия. " + result + ".";
-        LoggingProxy.log(LoggingProxy.Source.OBJECT, message);
+        commandCenter.getLogger().info("OBJECT", message);
         return message;
     }
 }
